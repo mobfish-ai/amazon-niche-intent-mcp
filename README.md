@@ -74,4 +74,4 @@ python server.py   # reads ./data/public-l1.json; override with INTENT_DATA_PATH
 
 ## License
 
-MIT
+MIT for the server code, client examples and documentation. Data files in `data/` are published for evaluation and integration testing — commercial redistribution of the data files is not covered by the MIT license. The paid weekly brief and its JSON are licensed per purchase and are not part of this repository.
