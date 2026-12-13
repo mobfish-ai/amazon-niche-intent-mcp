@@ -1,0 +1,7 @@
+# Smithery auto-index config - remote streamable-http server (public L1 only)
+startCommand:
+  type: http
+  configSchema:
+    type: object
+    properties: {}
+  url: https://intent.mobfish.ai/mcp

@@ -1,0 +1,473 @@
+{
+ "schema": "public-l1/v1",
+ "category": "pet",
+ "category_zh": "宠物用品",
+ "week": "2026-W48",
+ "note": "Public L1 layer: niche word-face only. The decision layer is in the paid weekly.",
+ "cards": [
+  {
+   "cluster_id": "pet.pet_general_residual",
+   "legacy_alias": null,
+   "name_zh": "泛宠物长尾残余（含核心词未入规则者）",
+   "demand_label": "pet general residual",
+   "term_count": 58255,
+   "head_terms_top3": [
+    {
+     "term": "paw patrol",
+     "rank_best": 37,
+     "rank_median": 68,
+     "weeks": 9
+    },
+    {
+     "term": "cat food",
+     "rank_best": 95,
+     "rank_median": 116,
+     "weeks": 9
+    },
+    {
+     "term": "dog food",
+     "rank_best": 126,
+     "rank_median": 158,
+     "weeks": 9
+    }
+   ],
+   "priority_rank": 1,
+   "coverage_note": null
+  },
+  {
+   "cluster_id": "pet.dog_walk_gear",
+   "legacy_alias": null,
+   "name_zh": "狗出行牵引用品（leash/harness/collar/ poop bag）",
+   "demand_label": "dog walk gear",
+   "term_count": 7825,
+   "head_terms_top3": [
+    {
+     "term": "dog poop bags rolls",
+     "rank_best": 669,
+     "rank_median": 752,
+     "weeks": 9
+    },
+    {
+     "term": "dog collar",
+     "rank_best": 777,
+     "rank_median": 885,
+     "weeks": 9
+    },
+    {
+     "term": "dog harness",
+     "rank_best": 809,
+     "rank_median": 1136,
+     "weeks": 9
+    }
+   ],
+   "priority_rank": 2,
+   "coverage_note": null
+  },
+  {
+   "cluster_id": "pet.cat_litter_furniture",
+   "legacy_alias": null,
+   "name_zh": "猫砂/猫砂盆/猫爬架猫家具",
+   "demand_label": "cat litter furniture",
+   "term_count": 5443,
+   "head_terms_top3": [
+    {
+     "term": "cat litter",
+     "rank_best": 52,
+     "rank_median": 63,
+     "weeks": 9
+    },
+    {
+     "term": "cat tree",
+     "rank_best": 157,
+     "rank_median": 221,
+     "weeks": 9
+    },
+    {
+     "term": "litter box",
+     "rank_best": 608,
+     "rank_median": 811,
+     "weeks": 9
+    }
+   ],
+   "priority_rank": 3,
+   "coverage_note": null
+  },
+  {
+   "cluster_id": "pet.dog_toys_chew",
+   "legacy_alias": null,
+   "name_zh": "狗玩具/磨牙咬胶（耐咬互动·puppy teething 归此）",
+   "demand_label": "dog toys chew",
+   "term_count": 5271,
+   "head_terms_top3": [
+    {
+     "term": "dog toys",
+     "rank_best": 168,
+     "rank_median": 541,
+     "weeks": 9
+    },
+    {
+     "term": "dog toys for aggressive chewers",
+     "rank_best": 1764,
+     "rank_median": 3959,
+     "weeks": 9
+    },
+    {
+     "term": "interactive dog toys",
+     "rank_best": 2253,
+     "rank_median": 10114,
+     "weeks": 9
+    }
+   ],
+   "priority_rank": 4,
+   "coverage_note": null
+  },
+  {
+   "cluster_id": "pet.dog_beds_crates",
+   "legacy_alias": null,
+   "name_zh": "狗窝/狗笼/围栏垫子",
+   "demand_label": "dog beds crates",
+   "term_count": 5199,
+   "head_terms_top3": [
+    {
+     "term": "dog bed",
+     "rank_best": 232,
+     "rank_median": 283,
+     "weeks": 9
+    },
+    {
+     "term": "dog beds large sized dog",
+     "rank_best": 1418,
+     "rank_median": 1682,
+     "weeks": 9
+    },
+    {
+     "term": "dog crate",
+     "rank_best": 2357,
+     "rank_median": 3184,
+     "weeks": 9
+    }
+   ],
+   "priority_rank": 5,
+   "coverage_note": null
+  },
+  {
+   "cluster_id": "pet.pet_apparel_accessories",
+   "legacy_alias": null,
+   "name_zh": "宠物服饰配件（costume/sweater/bandana/bowtie）",
+   "demand_label": "pet apparel accessories",
+   "term_count": 4949,
+   "head_terms_top3": [
+    {
+     "term": "dog sweater",
+     "rank_best": 1392,
+     "rank_median": 5812,
+     "weeks": 9
+    },
+    {
+     "term": "cheshire cat costume",
+     "rank_best": 3004,
+     "rank_median": 21879,
+     "weeks": 9
+    },
+    {
+     "term": "cat costume",
+     "rank_best": 3708,
+     "rank_median": 15895,
+     "weeks": 9
+    }
+   ],
+   "priority_rank": 6,
+   "coverage_note": null
+  },
+  {
+   "cluster_id": "pet.feeding_water",
+   "legacy_alias": null,
+   "name_zh": "喂食饮水（bowl/feeder/fountain/slow feeder）",
+   "demand_label": "feeding water",
+   "term_count": 3635,
+   "head_terms_top3": [
+    {
+     "term": "cat water fountain",
+     "rank_best": 378,
+     "rank_median": 460,
+     "weeks": 9
+    },
+    {
+     "term": "automatic cat feeder",
+     "rank_best": 1044,
+     "rank_median": 1411,
+     "weeks": 9
+    },
+    {
+     "term": "dog bowls",
+     "rank_best": 2672,
+     "rank_median": 3650,
+     "weeks": 9
+    }
+   ],
+   "priority_rank": 7,
+   "coverage_note": null
+  },
+  {
+   "cluster_id": "pet.treats_biscuits",
+   "legacy_alias": null,
+   "name_zh": "零食磨牙棒（treats/biscuits/jerky·数据面仅记词面）",
+   "demand_label": "treats biscuits",
+   "term_count": 3062,
+   "head_terms_top3": [
+    {
+     "term": "dog treats",
+     "rank_best": 75,
+     "rank_median": 90,
+     "weeks": 9
+    },
+    {
+     "term": "cat treats",
+     "rank_best": 392,
+     "rank_median": 467,
+     "weeks": 9
+    },
+    {
+     "term": "cat grass treats",
+     "rank_best": 1544,
+     "rank_median": 2463,
+     "weeks": 6
+    }
+   ],
+   "priority_rank": 8,
+   "coverage_note": null
+  },
+  {
+   "cluster_id": "pet.cat_toys_scratchers",
+   "legacy_alias": null,
+   "name_zh": "猫玩具/猫抓板（catnip/tunnel/互动猫玩具）",
+   "demand_label": "cat toys scratchers",
+   "term_count": 2749,
+   "head_terms_top3": [
+    {
+     "term": "cat toys",
+     "rank_best": 203,
+     "rank_median": 284,
+     "weeks": 9
+    },
+    {
+     "term": "cat scratching post",
+     "rank_best": 1066,
+     "rank_median": 1374,
+     "weeks": 9
+    },
+    {
+     "term": "cat toys for indoor cats",
+     "rank_best": 1333,
+     "rank_median": 2236,
+     "weeks": 9
+    }
+   ],
+   "priority_rank": 9,
+   "coverage_note": null
+  },
+  {
+   "cluster_id": "pet.fish_aquarium",
+   "legacy_alias": null,
+   "name_zh": "水族（aquarium/fish tank/filter/betta）",
+   "demand_label": "fish aquarium",
+   "term_count": 2322,
+   "head_terms_top3": [
+    {
+     "term": "bitzee aquarium",
+     "rank_best": 7451,
+     "rank_median": 20633,
+     "weeks": 9
+    },
+    {
+     "term": "baby einstein aquarium",
+     "rank_best": 9109,
+     "rank_median": 10022,
+     "weeks": 9
+    },
+    {
+     "term": "aquarium heater",
+     "rank_best": 12919,
+     "rank_median": 16198,
+     "weeks": 9
+    }
+   ],
+   "priority_rank": 10,
+   "coverage_note": null
+  },
+  {
+   "cluster_id": "pet.pet_health_wellness",
+   "legacy_alias": null,
+   "name_zh": "健康护理（supplement/vitamin/calming/dental/omega·数据面仅记词面）",
+   "demand_label": "pet health wellness",
+   "term_count": 2097,
+   "head_terms_top3": [
+    {
+     "term": "cat dental care",
+     "rank_best": 1614,
+     "rank_median": 51795,
+     "weeks": 9
+    },
+    {
+     "term": "greenies dental treats for dogs",
+     "rank_best": 1962,
+     "rank_median": 2119,
+     "weeks": 9
+    },
+    {
+     "term": "flea medicine for dogs",
+     "rank_best": 3136,
+     "rank_median": 7804,
+     "weeks": 9
+    }
+   ],
+   "priority_rank": 11,
+   "coverage_note": null
+  },
+  {
+   "cluster_id": "pet.travel_carriers",
+   "legacy_alias": null,
+   "name_zh": "外出箱包（carrier/car seat/backpack/travel）",
+   "demand_label": "travel carriers",
+   "term_count": 1404,
+   "head_terms_top3": [
+    {
+     "term": "cat carrier",
+     "rank_best": 1028,
+     "rank_median": 1162,
+     "weeks": 9
+    },
+    {
+     "term": "dog car seat",
+     "rank_best": 2135,
+     "rank_median": 2533,
+     "weeks": 9
+    },
+    {
+     "term": "dog stroller",
+     "rank_best": 6115,
+     "rank_median": 6575,
+     "weeks": 9
+    }
+   ],
+   "priority_rank": 12,
+   "coverage_note": null
+  },
+  {
+   "cluster_id": "pet.grooming_supplies",
+   "legacy_alias": null,
+   "name_zh": "美容清洁（brush/nail/clipper/deshedding/shampoo）",
+   "demand_label": "grooming supplies",
+   "term_count": 950,
+   "head_terms_top3": [
+    {
+     "term": "cat brush",
+     "rank_best": 4205,
+     "rank_median": 4883,
+     "weeks": 9
+    },
+    {
+     "term": "dog brush",
+     "rank_best": 4931,
+     "rank_median": 5396,
+     "weeks": 9
+    },
+    {
+     "term": "lint rollers for pet hair extra sticky",
+     "rank_best": 5214,
+     "rank_median": 6182,
+     "weeks": 9
+    }
+   ],
+   "priority_rank": 13,
+   "coverage_note": null
+  },
+  {
+   "cluster_id": "pet.training_pads_behavior",
+   "legacy_alias": null,
+   "name_zh": "训练/尿垫/行为用品（potty/training pads/clicker）",
+   "demand_label": "training pads behavior",
+   "term_count": 823,
+   "head_terms_top3": [
+    {
+     "term": "pee pads for dogs",
+     "rank_best": 3160,
+     "rank_median": 3567,
+     "weeks": 9
+    },
+    {
+     "term": "dog pee pads",
+     "rank_best": 5516,
+     "rank_median": 5886,
+     "weeks": 9
+    },
+    {
+     "term": "washable pee pads for dogs",
+     "rank_best": 7576,
+     "rank_median": 9507,
+     "weeks": 9
+    }
+   ],
+   "priority_rank": 14,
+   "coverage_note": null
+  },
+  {
+   "cluster_id": "pet.small_pet_bird",
+   "legacy_alias": null,
+   "name_zh": "小宠鸟类（hamster/bird/rat/guinea/parrot）",
+   "demand_label": "small pet bird",
+   "term_count": 595,
+   "head_terms_top3": [
+    {
+     "term": "hamster cage",
+     "rank_best": 6642,
+     "rank_median": 7896,
+     "weeks": 9
+    },
+    {
+     "term": "hamster bedding",
+     "rank_best": 15558,
+     "rank_median": 16814,
+     "weeks": 9
+    },
+    {
+     "term": "hamster food",
+     "rank_best": 16051,
+     "rank_median": 17430,
+     "weeks": 9
+    }
+   ],
+   "priority_rank": 15,
+   "coverage_note": null
+  },
+  {
+   "cluster_id": "pet.pet_tech_trackers",
+   "legacy_alias": null,
+   "name_zh": "宠物科技（GPS tracker/camera/smart feeder/auto）",
+   "demand_label": "pet tech trackers",
+   "term_count": 352,
+   "head_terms_top3": [
+    {
+     "term": "pet camera",
+     "rank_best": 8039,
+     "rank_median": 8558,
+     "weeks": 9
+    },
+    {
+     "term": "cat automatic feeders",
+     "rank_best": 28576,
+     "rank_median": 32662,
+     "weeks": 9
+    },
+    {
+     "term": "automatic ball launcher for dogs",
+     "rank_best": 37383,
+     "rank_median": 56808,
+     "weeks": 9
+    }
+   ],
+   "priority_rank": 16,
+   "coverage_note": null
+  }
+ ]
+}
