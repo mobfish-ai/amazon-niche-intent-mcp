@@ -40,6 +40,17 @@ sub-niches."* — that's the whole install.
 | `list_categories` | — | category, data week, niche ids + term counts |
 | `get_niche_word_face` | `niche_id` | that niche's public head terms + ranks |
 
+## Data dictionary
+
+| Field | Meaning |
+|---|---|
+| `rank_best` / `rank_median` | The term's **Search Frequency Rank** position in Amazon's Top Search Terms reporting during the window (lower = more searched). Best = minimum observed across weeks; median = median across weeks where the term appeared. |
+| `weeks` | Number of weekly reports (out of the 10-week window) in which the term appeared in this category. |
+| `term_count` | Distinct search terms grouped into this sub-niche. |
+| `cluster_id` | Stable two-part sub-niche identifier (`<category>.<slug>`). |
+
+Semantics follow Amazon's published Search Frequency Rank convention for Brand Analytics Top Search Terms.
+
 ## What this is / is not
 
 - **Is:** the free sample layer — per-niche head terms, best/median ranks, weeks seen.
