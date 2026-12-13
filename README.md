@@ -1,4 +1,4 @@
-<!-- prior-art: keyword gate 2026-12-13 — standalone public repo; no reuse of internal tooling. 12-13 深夜：迁 mobfish-ai org+agent-install-first 重写（Kelvin 令）。 -->
+<!-- prior-art: keyword gate 2026-12-13 — standalone public repo; no reuse of internal tooling. Moved to the mobfish-ai organization; agent-install-first layout. -->
 
 # Amazon Niche Intent MCP
 
