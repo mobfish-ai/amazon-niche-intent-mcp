@@ -57,6 +57,7 @@ python server.py   # reads ./data/public-l1.json; override with INTENT_DATA_PATH
 ## Links
 
 - Product home: https://mobfish.ai/
+- Agent-readable site files: https://mobfish.ai/llms.txt · https://mobfish.ai/agents.md
 - Story behind the data: https://uncleloong.com/p/i-turned-10-weeks-of-amazon-search
 - Free sample pages: https://intent.mobfish.ai/intent/
 - Full weekly brief ($9): https://nicheintentbriefs.gumroad.com/l/pet-supplies-intent-brief
