@@ -1,4 +1,3 @@
-<!-- prior-art: keyword gate 2026-12-13 — standalone public repo; no reuse of internal tooling. Moved to the mobfish-ai organization; agent-install-first layout. -->
 
 # Amazon Niche Intent MCP
 
