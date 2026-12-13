@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.kelvinlong/amazon-niche-intent-mcp",
+  "title": "Amazon Niche Intent MCP",
+  "description": "Public word-face layer of Amazon search-term niche research. Free keyless remote MCP server.",
+  "version": "1.0.0",
+  "websiteUrl": "https://intent.mobfish.ai/intent/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://intent.mobfish.ai/mcp"
+    }
+  ]
+}
