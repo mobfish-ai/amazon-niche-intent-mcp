@@ -1,6 +1,8 @@
 
 # Amazon Niche Intent MCP
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/kelvinlong/amazon-niche-intent-mcp)
+
 Free, keyless MCP server serving the **public word-face layer** of our Amazon
 search-term niche research: what real buyers actually search inside each
 sub-niche, from Amazon's own brand analytics data (10-week window, published
