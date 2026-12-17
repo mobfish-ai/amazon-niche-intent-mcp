@@ -68,6 +68,12 @@ pip install -r requirements.txt
 python server.py   # reads ./data/public-l1.json; override with INTENT_DATA_PATH
 ```
 
+Or with Docker:
+
+```bash
+docker build -t amazon-niche-intent . && docker run -p 8000:8000 amazon-niche-intent
+```
+
 ## Try it online
 
 [![Amazon Niche Intent MCP — quality score on Glama](https://glama.ai/mcp/servers/mobfish-ai/amazon-niche-intent-mcp/badges/score.svg)](https://glama.ai/mcp/servers/mobfish-ai/amazon-niche-intent-mcp)
