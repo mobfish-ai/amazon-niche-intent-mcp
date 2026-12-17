@@ -68,6 +68,12 @@ pip install -r requirements.txt
 python server.py   # reads ./data/public-l1.json; override with INTENT_DATA_PATH
 ```
 
+## Try it online
+
+[![Amazon Niche Intent MCP — quality score on Glama](https://glama.ai/mcp/servers/mobfish-ai/amazon-niche-intent-mcp/badges/score.svg)](https://glama.ai/mcp/servers/mobfish-ai/amazon-niche-intent-mcp)
+
+Browse the server's tools and quality score, or test it live with MCP Inspector on Glama before installing anything.
+
 ## Links
 
 - Product home: https://mobfish.ai/
