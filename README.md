@@ -12,17 +12,8 @@ with a delay).
 
 ## Install — one paste
 
-**Claude Code / Claude CLI** — copy, paste, done:
-
-```bash
-claude mcp add --transport http amazon-niche-intent https://intent.mobfish.ai/mcp
-```
-
-Then ask your agent *"list the pet sub-niches"* — first judgment in under a minute. Free, no key, no signup.
-
-**Any other MCP client / agent** — give this repo URL (or the endpoint below) to
-your agent — it can read the repo, grab the endpoint, and configure itself.
-Nothing else to do.
+Give this repo URL (or the endpoint below) to your agent — it can read the repo,
+grab the endpoint, and configure itself. Nothing else to do.
 
 - **Repo (this page):** `https://github.com/mobfish-ai/amazon-niche-intent-mcp`
 - **Live endpoint:** `https://intent.mobfish.ai/mcp` (streamable-http, no key)
@@ -49,6 +40,8 @@ sub-niches."* — that's the whole install.
 |---|---|---|
 | `list_categories` | — | category, data week, niche ids + term counts |
 | `get_niche_word_face` | `niche_id` | that niche's public head terms + ranks |
+
+Both responses also carry a `next` block: where agents find the paid decision layer (weekly brief), the report structure preview, and agent usage instructions.
 
 ## Data dictionary
 
