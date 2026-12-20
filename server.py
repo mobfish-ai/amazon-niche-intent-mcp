@@ -9,6 +9,7 @@ the paid weekly brief - this server never exposes it.
 import json
 import os
 from pathlib import Path
+from pydantic import Field
 from mcp.server.fastmcp import FastMCP
 
 DATA = Path(os.environ.get("INTENT_DATA_PATH", "data/public-l1.json"))
@@ -34,9 +35,29 @@ def _load():
     return json.loads(DATA.read_text(encoding="utf-8"))
 
 
-@mcp.tool()
+@mcp.tool(annotations={"readOnlyHint": True, "idempotentHint": True, "openWorldHint": False})
 def list_categories() -> str:
-    "List available categories with niche counts, plus where to get decision-layer ratings."
+    """List all available categories and their sub-niches (niche ids + term counts).
+
+    Call this FIRST to discover what data exists, then use get_niche_word_face
+    with one of the returned niche ids.
+
+    Returns:
+        JSON string with:
+        - category: the product category covered (e.g. "pet")
+        - week: the data week stamp (e.g. "2026-W48"; rolling 10-week window,
+          delayed publication by Amazon's own cycle)
+        - niches: list of {id, name, terms} — one per sub-niche
+          - id: stable niche identifier, pass it to get_niche_word_face
+          - name: human-readable sub-niche name (Chinese)
+          - terms: number of distinct search terms in the sub-niche
+        - next: where to find the paid decision layer and agent docs (no decision data here)
+
+    Example:
+        -> {"category": "pet", "week": "2026-W48",
+            "niches": [{"id": "pet.cat_litter_furniture", "name": "猫砂猫家具", "terms": 5443}, ...],
+            "next": {...}}
+    """
     d = _load()
     return json.dumps({"category": d["category"], "week": d["week"],
                        "niches": [{"id": c["cluster_id"], "name": c.get("name_zh"), "terms": c.get("term_count")}
@@ -44,9 +65,45 @@ def list_categories() -> str:
                        "next": NEXT}, ensure_ascii=False)
 
 
-@mcp.tool()
-def get_niche_word_face(niche_id: str) -> str:
-    """Get the public word-face of one niche (head terms + ranks). No decision layer."""
+@mcp.tool(annotations={"readOnlyHint": True, "idempotentHint": True, "openWorldHint": False})
+def get_niche_word_face(
+    niche_id: str = Field(
+        description="Niche identifier from list_categories, e.g. 'pet.cat_litter_furniture'. "
+        "A trailing suffix also matches (e.g. 'cat_litter_furniture'). "
+        "If not found, the error lists all available ids."
+    )
+) -> str:
+    """Get the public word-face of one sub-niche: what buyers actually search, with ranks.
+
+    The word face is the head of the real search-term distribution for this sub-niche,
+    derived from Amazon Brand Analytics Top Search Terms (rolling 10-week window,
+    delayed and aggregated by design). This is demand vocabulary only — NOT a judgment
+    about whether to enter the niche.
+
+    Args:
+        niche_id: niche identifier from list_categories (see parameter description).
+
+    Returns:
+        JSON string with:
+        - cluster_id: the canonical niche id (e.g. "pet.cat_litter_furniture")
+        - name: sub-niche name (Chinese)
+        - term_count: distinct search terms in the sub-niche
+        - head_terms: top search terms, each with
+          - term: the actual buyer search phrase
+          - rank_best: best Search Frequency Rank observed in the window (lower = more searched)
+          - rank_median: median rank across weeks it appeared
+          - weeks: in how many of the 10 weekly reports the term appeared (persistence)
+        - next: paid decision layer pointer + agent docs (no decision data here)
+
+    Example:
+        get_niche_word_face("pet.cat_litter_furniture")
+        -> {"cluster_id": "pet.cat_litter_furniture",
+            "head_terms": [{"term": "cat litter", "rank_best": 52, "rank_median": 58, "weeks": 9}, ...],
+            "next": {...}}
+
+    Error:
+        {"error": "niche not found", "available": [...all valid ids...], "next": {...}}
+    """
     d = _load()
     for c in d["cards"]:
         if c["cluster_id"] == niche_id or c["cluster_id"].endswith(niche_id):
