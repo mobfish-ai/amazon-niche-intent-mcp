@@ -26,6 +26,25 @@ NEXT = {
     "report_structure_preview": "https://mobfish.ai/sample-report.html",
     "agent_instructions": "https://mobfish.ai/agents.md",
     "product_home": "https://mobfish.ai/",
+    # 12-22 masked decision preview: 付费时刻可见（Greg 杠杆·字段形态展示·数值打码·不泄值）
+    "masked_decision_preview": {
+        "what_the_paid_brief_contains": "per-pocket ratings + calls, exactly the fields below with real values",
+        "fields": [
+            "demand_strength: 1-5 rating",
+            "competition_accessibility: 1-5 rating",
+            "entry_signal: one-line call",
+            "next_validation_steps: 2-3 bullet actions",
+            "staged_capital_guidance: staged amounts with stop-loss",
+        ],
+        "masked_example_row": {
+            "niche": "pet.cat_litter_furniture",
+            "demand_strength": "★★☆☆☆ (masked)",
+            "competition_accessibility": "★★★★☆ (masked)",
+            "entry_signal": "'Entry via [masked modifier] listings; avoid [masked]' (masked)",
+            "staged_capital_guidance": "Stage 1: $[masked] validation, stop-loss at $[masked]",
+        },
+        "free_layer_boundary": "word-face terms/ranks here are and stay free; the ratings and calls above are the paid layer and are never included in this response",
+    },
 }
 
 mcp = FastMCP("niche-intent-public", host="127.0.0.1", port=8765)
