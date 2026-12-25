@@ -74,6 +74,12 @@ Or with Docker:
 docker build -t amazon-niche-intent . && docker run -p 8000:8000 amazon-niche-intent
 ```
 
+## Weekly Tri-Axial Board — free
+
+Every week we publish a free board of Amazon search terms where **demand is real** (click-share ≥ 2× weekly median), **buyer complaint language is present** (defect-modifier lexicon, brand blocklist), and **incumbency is weak** (≤6 occupying ASINs or no dominant ASIN). Full method and thresholds: [docs/triaxial-board-method.md](docs/triaxial-board-method.md).
+
+→ Live board: https://intent.mobfish.ai/intent/triaxial-board.html
+
 ## Try it online
 
 [![Amazon Niche Intent MCP — quality score on Glama](https://glama.ai/mcp/servers/mobfish-ai/amazon-niche-intent-mcp/badges/score.svg)](https://glama.ai/mcp/servers/mobfish-ai/amazon-niche-intent-mcp)
