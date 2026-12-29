@@ -3,38 +3,31 @@
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/kelvinlong/amazon-niche-intent-mcp)
 
-Free, keyless MCP server serving the **public word-face layer** of our Amazon
-search-term niche research: what real buyers actually search inside each
-sub-niche, from Amazon's own brand analytics data (10-week window, published
-with a delay).
+## Start with Hit Compass
+
+**Have a trial key?** Use the hosted research service. Your assistant can discover supported queries, compare categories and explain gaps in the evidence.
+
+### Codex CLI · macOS / Linux
+
+Run this in a terminal with Codex installed. Paste the key at the hidden prompt and press Enter. The command opens Codex and asks it to discover the service. Use it again to start a new session. The configuration stores the variable name only.
+
+```bash
+bash -c 'read -rsp "Hit Compass Key: " HIT_COMPASS_KEY && echo && test -n "$HIT_COMPASS_KEY" && export HIT_COMPASS_KEY && codex mcp add hit-compass --url https://intent.mobfish.ai/gateway-mcp/mcp --bearer-token-env-var HIT_COMPASS_KEY && exec codex "Use the hit-compass MCP server. Call catalog_list, introduce yourself briefly in my language and ask what I want to research."'
+```
+
+### Other MCP clients
+
+Add **Hit Compass** as a Streamable HTTP server at `https://intent.mobfish.ai/gateway-mcp/mcp`. Put the key in the client's private Bearer token field. If the client does not start a conversation automatically, ask **“What can Hit Compass help me research?”**
+
+For agents, read the server instructions at initialization and call `catalog_list`. Ask what the seller wants to learn. Never ask for keys in a chat, include them in a URL or commit them. Results use delayed data and availability varies by market and query.
+
+## Free sample without a key
+
+The public sample at `https://intent.mobfish.ai/mcp` serves a limited snapshot. Use the hosted endpoint above for trial access. The tools and self-hosting instructions below cover the free sample.
 
 **Product home:** https://mobfish.ai/ · **Free samples:** https://intent.mobfish.ai/intent/
 
-## Install — one paste
-
-Give this repo URL (or the endpoint below) to your agent — it can read the repo,
-grab the endpoint, and configure itself. Nothing else to do.
-
-- **Repo (this page):** `https://github.com/mobfish-ai/amazon-niche-intent-mcp`
-- **Live endpoint:** `https://intent.mobfish.ai/mcp` (streamable-http, no key)
-
-### Claude Desktop / Cursor / any MCP client
-
-```json
-{
-  "mcpServers": {
-    "amazon-niche-intent": {
-      "url": "https://intent.mobfish.ai/mcp"
-    }
-  }
-}
-```
-
-Or ask your agent: *"Connect to the MCP server at https://intent.mobfish.ai/mcp
-from https://github.com/mobfish-ai/amazon-niche-intent-mcp and list the pet
-sub-niches."* — that's the whole install.
-
-## Tools
+## Sample tools
 
 | Tool | Input | Returns |
 |---|---|---|
@@ -54,14 +47,14 @@ Both responses also carry a `next` block: where agents find the paid decision la
 
 Semantics follow Amazon's published Search Frequency Rank convention for Brand Analytics Top Search Terms.
 
-## What this is / is not
+## Free sample scope
 
 - **Is:** the free sample layer — per-niche head terms, best/median ranks, weeks seen.
 - **Is not:** the decision layer. The paid weekly brief adds the calls we'd make
   on each niche (which pockets to enter, what to list, what to skip). That layer
   is never exposed through this server.
 
-## Run your own copy
+## Run your own copy of the free sample
 
 ```bash
 pip install -r requirements.txt
