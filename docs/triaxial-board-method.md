@@ -1,24 +1,7 @@
-# Weekly Tri-Axial Board — method
+# How to read the research note
 
-The free weekly board (https://intent.mobfish.ai/intent/triaxial-board.html) lists Amazon search terms where three independent signals hold at once. Everything below is the full method — thresholds are published and reproducible.
+Use the [research note](https://intent.mobfish.ai/intent/triaxial-board.html) to frame questions about products sold on Amazon. Check the marketplace and observation period before comparing two results. The historical US example uses delayed, aggregated Amazon Brand Analytics data.
 
-## Axes
+A search phrase may describe a desired feature, a brand or a model. It does not prove buyers have complained. The reported products represent a limited view of clicks, so the sample cannot establish the number of sellers or how easy it would be to enter a market.
 
-| Axis | Signal | Threshold |
-|---|---|---|
-| Demand | aggregated click-share of the term in the latest Amazon Brand Analytics week | ≥ 2× the week's median term share |
-| Complaint | the phrase contains a defect-modifier root from our published complaint lexicon (v0.1: 84 roots; brand-name blocklist applied; token-boundary matching) | any root hit |
-| Weak incumbency | few ASINs occupy the term, or no ASIN dominates it | ≤ 6 distinct occupying ASINs, or top-ASIN share < 50% |
-
-A term is listed only when **all three** hold (the "cross"). Sort order (cross score = share × (1 − top-ASIN share)) affects display only — listing is decided solely by the thresholds.
-
-## Sources and limits
-
-- Source: Amazon Brand Analytics search-term reports (Search Query Performance), six-week rolling window, one category at a time.
-- Delayed and aggregated by design; we never redistribute raw data rows.
-- The complaint lexicon v0.1 seeds from review-mined, ABA-validated pain terms (64) plus generic defect modifiers (20); generic roots require a category context word to count (prevents brand-name false positives — e.g. "quiet" no longer matches headphones brand names).
-- Known limit: the incumbency axis uses occupying-ASIN count and top-share from the same delayed source; a dedicated listing-title coverage sensor is planned.
-
-## Maintenance
-
-Board regenerated weekly; thresholds are versioned and changes are recorded (threshold change = a revision of a falsifiable business hypothesis, never silent).
+Check products and customer feedback directly. Validate your costs and margins before committing funds. Unavailable observations remain unknown. This note provides no forecast or investment recommendation.

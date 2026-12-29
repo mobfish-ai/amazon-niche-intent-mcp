@@ -5,15 +5,11 @@
   "version": "2026-12-13",
   "data_week": "2026-W48",
   "sources": {
-    "free_word_face": "Amazon Brand Analytics search-term reporting (10-week window, delayed publication)",
+    "free_word_face": "Delayed aggregate search observations from Amazon Brand Analytics",
     "decision_layer": [
-      "Amazon Brand Analytics (search intent)",
-      "Amazon Search Query Performance (impressions / clicks / conversions)",
-      "Google Trends (demand momentum)"
+      "Evidence available for the specified market and period"
     ],
-    "internal_calibration": "our own stores' live sales and operating outcomes",
-    "boundary": "The free word face is ABA-derived; the paid decision layer cross-checks all sources; the calibration layer is proprietary.",
-    "proprietary_note": "Fusion method, quotas and weighting are proprietary and not disclosed."
+    "boundary": "Coverage varies. Missing observations remain unknown. Ranking is not search volume or sales."
   },
   "pricing": {
     "free": "$0 — word-face MCP + sample site",
@@ -23,94 +19,22 @@
   },
   "capabilities": [
     {
-      "name": "Free word-face MCP",
+      "name": "Search examples",
       "state": "SHIPPED",
-      "what": "What buyers actually search, per sub-niche, queryable by any agent — listed on the Official MCP Registry",
-      "evidence": "Live endpoint · Official MCP Registry listing"
+      "what": "Dated search terms and ranks for the sample category",
+      "evidence": "Free sample"
     },
     {
-      "name": "Weekly decision briefs",
+      "name": "Decision briefs",
       "state": "SHIPPED",
-      "what": "Quiet-pocket ratings, listing calls, staged capital guidance — human report + machine-readable JSON",
-      "evidence": "Gumroad product page live"
+      "what": "Seller research reports with evidence limits",
+      "evidence": "Published issue"
     },
     {
-      "name": "Category expansion by demand vote",
-      "state": "SHIPPED (mechanism)",
-      "what": "Which category we read next is decided by the people who would pay for it",
-      "evidence": "Vote questions live in published content"
-    },
-    {
-      "name": "Key-gated decision queries",
-      "state": "IN MOTION",
-      "what": "Subscribers query the decision layer directly through MCP — same data plane, deeper fields",
-      "evidence": "Interface design frozen · build starts after current validation window"
-    },
-    {
-      "name": "Per-request Agent payments",
-      "state": "IN MOTION",
-      "what": "Decision queries priced per call, machine-native payment (x402) — no key, no signup, agent pays and goes",
-      "evidence": "Gateway beta applied · payment tests planned"
-    },
-    {
-      "name": "Confidence-scored fields",
-      "state": "IN MOTION",
-      "what": "Every published field annotated with source corroboration level — graded evidence (official platform data → licensed third-party → review-based inference → clearly-labeled AI hypotheses), plus per-niche signal coverage, agreement and conflict status",
-      "evidence": "Field semantics published (data dictionary)"
-    },
-    {
-      "name": "Market-change alerts",
-      "state": "IN MOTION",
-      "what": "Ranking streaks, concentration shifts, pain-point spikes — from a weekly report to market telemetry; margin-erosion signals require bring-your-own-data",
-      "evidence": "Event types specified"
-    },
-    {
-      "name": "Opportunity event feed",
-      "state": "DESIGNED",
-      "what": "New demand signals, competition shifts, opportunity downgrades — pushed to agents, Slack or email as structured events, not a PDF you wait for",
-      "evidence": "Event schema drafted"
-    },
-    {
-      "name": "Consumer Intent Graph",
-      "state": "DESIGNED",
-      "what": "Every pocket mapped as needs → features → pains → opportunities, each link carrying its evidence state — a demand knowledge graph that compounds as categories are read",
-      "evidence": "Word-face + search-funnel assets live"
-    },
-    {
-      "name": "Public accuracy ledger",
-      "state": "DESIGNED",
-      "what": "Our selection calls, published with outcomes — a forecast-vs-actual track record anyone can audit. Nobody in this market publishes their hit rate. We intend to.",
-      "evidence": "W48 freeze published (16 pre-registered forecasts) · outcomes land after the 4-week window"
-    },
-    {
-      "name": "Opportunity Reports → agents",
-      "state": "DESIGNED",
-      "what": "Weekly opportunity intelligence auto-delivered to agent workloads — not a report you read, a feed you consume",
-      "evidence": "JSON delivery format live"
-    },
-    {
-      "name": "Multi-marketplace word faces",
-      "state": "EXPLORING",
-      "what": "The same word-face grammar, applied beyond Amazon — other marketplaces, same delayed-aggregated-derived discipline",
-      "evidence": "Discipline defined · mapping not started"
-    },
-    {
-      "name": "Agent-run opportunity sprints",
-      "state": "EXPLORING",
-      "what": "Fixed-scope, 14-day validated opportunity research for multi-brand operators — the agent does the research work, the operator keeps every decision",
-      "evidence": "Scope defined · pilot design in progress"
-    },
-    {
-      "name": "Portfolio intelligence",
-      "state": "EXPLORING",
-      "what": "Continuous discovery, validation and monitoring across a brand portfolio — an AI product-development department for operators with several brands and product lines",
-      "evidence": "Direction defined · discovery phase"
-    },
-    {
-      "name": "Bring-your-own-data mode",
-      "state": "EXPLORING",
-      "what": "Operators import their own Amazon exports and supplier quotes — the judgment layer grades and fuses their evidence with ours, instead of anyone rebuilding Amazon's first-party data",
-      "evidence": "Concept defined · grading rules in design"
+      "name": "Hosted research",
+      "state": "TRIAL",
+      "what": "Compare supported product questions with a trial key",
+      "evidence": "Hosted MCP catalog"
     }
   ],
   "links": {
@@ -120,13 +44,16 @@
     "github": "https://github.com/mobfish-ai/amazon-niche-intent-mcp",
     "weekly_brief": "https://nicheintentbriefs.gumroad.com/l/pet-supplies-intent-brief",
     "story": "https://uncleloong.com/p/i-turned-10-weeks-of-amazon-search",
-    "agent_instructions": "https://mobfish.ai/agents.md"
+    "agent_instructions": "https://mobfish.ai/agents.md",
+    "brief_page": "https://mobfish.ai/brief.html",
+    "faq": "https://mobfish.ai/faq.html",
+    "trial": "https://github.com/mobfish-ai/amazon-niche-intent-mcp#start-with-hit-compass"
   },
   "delivery_list": [
-    "The complete one-page decision report across all 16 pet sub-niches",
+    "One-page decision report covering the pet segments in Issue #1",
     "Per-niche demand strength and competition-accessibility ratings",
     "Recommended next validation steps for every pocket",
-    "Staged capital guidance (validate first / test next / expand conditions)",
+    "Staged capital guidance",
     "Machine-readable JSON with the full field dictionary",
     "Data week and version stamp (e.g. 2026-W48)"
   ],
