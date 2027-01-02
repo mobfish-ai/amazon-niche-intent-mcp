@@ -133,5 +133,76 @@ def get_niche_word_face(
                        "next": NEXT}, ensure_ascii=False)
 
 
+@mcp.tool(annotations={"readOnlyHint": True, "idempotentHint": True, "openWorldHint": False})
+def search_terms(query: str) -> str:
+    """Search all niche head terms for a pattern (case-insensitive substring).
+
+    Useful for sellers and agents checking whether a phrase is a real Amazon
+    search term in this dataset, and in which sub-niches it appears.
+
+    Args:
+        query: substring to match against head terms (case-insensitive).
+
+    Returns:
+        JSON: {"query": ..., "matches": [{"term", "niche_id", "niche_name",
+        "rank_best", "rank_median", "weeks"}], "total_niches": N,
+        "next": {...}}
+
+    Example:
+        query="odor" -> matches across pet niches with ranks.
+    """
+    d = _load()
+    q = query.strip().lower()
+    matches = []
+    for c in d["cards"]:
+        for t in c.get("head_terms_top3", []):
+            if q in t.get("term", "").lower():
+                matches.append({
+                    "term": t["term"],
+                    "niche_id": c["cluster_id"],
+                    "niche_name": c.get("name_zh", ""),
+                    "rank_best": t.get("rank_best"),
+                    "rank_median": t.get("rank_median"),
+                    "weeks": t.get("weeks"),
+                })
+    matches.sort(key=lambda m: (m["rank_best"] or 10**9))
+    out = {"query": query, "matches": matches[:20], "total_matches": len(matches),
+           "total_niches": len(d["cards"]), "next": NEXT}
+    return json.dumps(out, ensure_ascii=False)
+
+
+@mcp.tool(annotations={"readOnlyHint": True, "idempotentHint": True, "openWorldHint": False})
+def get_top_terms(limit: int = 10, niche_id: str | None = None) -> str:
+    """Return the strongest head terms (lowest best-rank) across niches or within one niche.
+
+    Args:
+        limit: max terms to return (default 10, cap 25).
+        niche_id: optional cluster_id to restrict to a single sub-niche.
+
+    Returns:
+        JSON: {"terms": [{"term", "niche_id", "rank_best", "rank_median",
+        "weeks"}], "next": {...}}
+
+    Example:
+        limit=10 -> top 10 head terms by best rank.
+    """
+    d = _load()
+    cards = d["cards"]
+    if niche_id:
+        cards = [c for c in cards if c["cluster_id"] == niche_id or c["cluster_id"].endswith(niche_id)]
+    rows = []
+    for c in cards:
+        for t in c.get("head_terms_top3", []):
+            rows.append({
+                "term": t["term"], "niche_id": c["cluster_id"],
+                "rank_best": t.get("rank_best"), "rank_median": t.get("rank_median"),
+                "weeks": t.get("weeks"),
+            })
+    rows = [r for r in rows if isinstance(r.get("rank_best"), (int, float))]
+    rows.sort(key=lambda r: r["rank_best"])
+    out = {"terms": rows[:max(1, min(limit, 25))], "total": len(rows), "next": NEXT}
+    return json.dumps(out, ensure_ascii=False)
+
+
 if __name__ == "__main__":
     mcp.run(transport="streamable-http")
