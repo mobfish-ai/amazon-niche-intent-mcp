@@ -2,7 +2,9 @@
 # prior-art: keyword gate 2026-12-13; standalone public repo, no internal tooling reuse.
 """Amazon Niche Intent - public L1 layer MCP server (delayed data, decision-free).
 
-Tools: list categories/niches, get one niche's public word-face (head terms + ranks).
+Tools: list categories/niches, get one niche's public word-face (head terms + ranks),
+search terms, top terms, and the opportunity compass (week-over-week momentum +
+click-share concentration + mechanical score — statistics only, no calls).
 Free tier, no key. The decision layer (the calls, the numbers behind them) lives in
 the paid weekly brief - this server never exposes it.
 """
@@ -13,6 +15,7 @@ from pydantic import Field
 from mcp.server.fastmcp import FastMCP
 
 DATA = Path(os.environ.get("INTENT_DATA_PATH", "data/public-l1.json"))
+COMPASS = Path(os.environ.get("INTENT_COMPASS_PATH", "data/opportunity-compass.json"))
 
 # 12-17 growth push: every response carries a storefront pointer (product-as-channel).
 # Copy mirrors the approved public phrasing on mobfish.ai / llms.txt (disclosure-gate PASS).
@@ -172,6 +175,75 @@ def search_terms(query: str) -> str:
 
 
 @mcp.tool(annotations={"readOnlyHint": True, "idempotentHint": True, "openWorldHint": False})
+def get_opportunity_compass(
+    sort: str = Field(default="compass_score", description="Sort key: compass_score (default) | rank_now | momentum_score | openness_score"),
+    trend: str | None = Field(default=None, description="Optional filter: rising | falling | steady | new_entry"),
+    concentration: str | None = Field(default=None, description="Optional filter: open | contested | dominated"),
+    query: str | None = Field(default=None, description="Optional case-insensitive substring filter on the term"),
+    limit: int = Field(default=20, description="Max terms to return (default 20, cap 50)"),
+) -> str:
+    """Get the opportunity compass: which search-term faces are moving (momentum) and how concentrated the clicks are (structure).
+
+    One dimension up from the static word face: every head/waist term (top ~100k by Search
+    Frequency Rank) carries week-over-week rank momentum, click-share concentration, and a
+    mechanical compass score. All formulas are published in the response — this is statistics
+    of the word face, NOT an entry recommendation. Which pocket to enter, at what grade and
+    budget, stays in the paid weekly brief.
+
+    Args:
+        sort: "compass_score" | "rank_now" | "momentum_score" | "openness_score".
+        trend: optional "rising" | "falling" | "steady" | "new_entry".
+        concentration: optional "open" | "contested" | "dominated".
+        query: optional substring match on the term.
+        limit: 1-50 (default 20).
+
+    Returns:
+        JSON string with:
+        - week_current / week_previous: the two weeks the momentum is computed across
+        - weeks_available: all weeks in the rolling window
+        - method: the published formulas and mechanical label thresholds
+        - counts: terms by trend label over the whole compass set
+        - terms: each with term, rank_now, rank_prev, rank_median, weeks, trend,
+          top1_click_share, concentration, demand_score, momentum_score,
+          openness_score, compass_score
+        - next: paid decision layer pointer (ratings/calls/budget never included here)
+
+    Example:
+        get_opportunity_compass(trend="rising", concentration="open", limit=10)
+        -> rising AND open faces, best compass scores first.
+
+    Error:
+        {"error": "compass data not available"} if the compass file is missing.
+    """
+    if not COMPASS.exists():
+        return json.dumps({"error": "compass data not available", "next": NEXT}, ensure_ascii=False)
+    d = json.loads(COMPASS.read_text(encoding="utf-8"))
+    valid_sorts = {"compass_score", "rank_now", "momentum_score", "openness_score"}
+    sort_key = sort if sort in valid_sorts else "compass_score"
+    terms = d["terms"]
+    if trend:
+        terms = [t for t in terms if t["trend"] == trend]
+    if concentration:
+        terms = [t for t in terms if t["concentration"] == concentration]
+    if query:
+        q = query.strip().lower()
+        terms = [t for t in terms if q in t["term"].lower()]
+    counts = {}
+    for t in d["terms"]:
+        counts[t["trend"]] = counts.get(t["trend"], 0) + 1
+    key = (lambda t: t["rank_now"]) if sort_key == "rank_now" else (lambda t: -t[sort_key])
+    terms = sorted(terms, key=key)[: max(1, min(limit, 50))]
+    return json.dumps({
+        "week_current": d["week_current"], "week_previous": d["week_previous"],
+        "weeks_available": d["weeks_available"],
+        "method": d["method"], "counts": counts,
+        "filter": {"sort": sort_key, "trend": trend, "concentration": concentration, "query": query},
+        "matched": len(terms), "terms": terms,
+        "next": NEXT,
+    }, ensure_ascii=False)
+
+
+@mcp.tool(annotations={"readOnlyHint": True, "idempotentHint": True, "openWorldHint": False})
 def get_top_terms(limit: int = 10, niche_id: str | None = None) -> str:
     """Return the strongest head terms (lowest best-rank) across niches or within one niche.
 
@@ -204,5 +276,9 @@ def get_top_terms(limit: int = 10, niche_id: str | None = None) -> str:
     return json.dumps(out, ensure_ascii=False)
 
 
-if __name__ == "__main__":
+def main() -> None:
     mcp.run(transport="streamable-http")
+
+
+if __name__ == "__main__":
+    main()
