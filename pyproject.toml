@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "amazon-niche-intent-mcp"
-version = "1.3.0"
+version = "1.5.0"
 description = "Keyless MCP server: free public word-face of Amazon search-term niche research (Brand Analytics, delayed & aggregated). Decision layer never exposed."
 readme = "README.md"
 license = {text = "MIT"}
