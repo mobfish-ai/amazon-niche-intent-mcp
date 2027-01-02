@@ -42,6 +42,15 @@ sub-niches."* — that's the whole install.
 | `get_niche_word_face` | `niche_id` | that niche's public head terms + ranks |
 | `search_terms` | `query` | substring search across all niche head terms, with ranks |
 | `get_top_terms` | `limit`, `niche_id?` | strongest head terms (lowest best-rank), optionally per niche |
+| `get_opportunity_compass` | `sort?`, `trend?`, `concentration?`, `query?`, `limit?` | week-over-week momentum + click-share concentration + mechanical compass score for ~2.2k head/waist terms (formulas published in-response) |
+
+The compass adds the time dimension to the word face: which terms' ranks are improving
+(`rising`), which are new (`new_entry`), and whether a term's clicks are spread thin
+(`open`) or captured by one product (`dominated`). All formulas and thresholds ship inside
+every response. It is mechanical statistics of the word face — not entry recommendations;
+which pocket to enter, at what grade and budget, stays in the paid weekly brief.
+Public compass faces ship with a 4-week lag and term values pass the same disclosure
+screen as every public face.
 
 Both responses also carry a `next` block: where agents find the paid decision layer (weekly brief), the report structure preview, and agent usage instructions.
 
